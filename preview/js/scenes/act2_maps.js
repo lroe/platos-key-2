@@ -1098,11 +1098,11 @@ function cityPanel(ctx, x, y, w, h, o = {}) {
       fill: C.mantle, stroke: C.border, lw: 1.3, r: 12,
       alpha: alpha * compassA * 0.94,
     });
-    text(ctx, north ? '↑  north' : '→  east', ix + 22, iy + 56, {
-      size: 38, weight: 500, color: C.modelA, alpha: alpha * compassA,
+    text(ctx, north ? 'up ↑ north' : 'up → east', ix + 22, iy + 56, {
+      size: 36, weight: 500, color: C.modelA, alpha: alpha * compassA,
     });
-    text(ctx, north ? '→  across' : '↓  across', ix + 22, iy + 112, {
-      size: 38, weight: 400, color: C.muted, alpha: alpha * compassA * 0.9,
+    text(ctx, north ? 'across →' : 'across ↓', ix + 22, iy + 112, {
+      size: 36, weight: 400, color: C.muted, alpha: alpha * compassA * 0.9,
     });
   }
 
@@ -1129,6 +1129,7 @@ export const twoGrids = {
     const eastA = p(t, q.east - 0.06, 0.6);
     const sameA = p(t, q.identical - 0.06, 0.6);
     const shapeA = p(t, q.shape - 0.10, 0.6);
+    const turnA = p(t, q.east - 0.10, 0.9);
 
     const lx = 200;
     const rx = 1100;
@@ -1159,8 +1160,20 @@ export const twoGrids = {
         compassA: northA, label: cityA > 0 ? 'the same city' : null, labelA: cityA,
       });
       cityPanel(ctx, rx, my, mw, mh, {
-        alpha: mapsA, gridAngle: Math.PI / 2, gridA: eastA, compass: 'east',
+        alpha: mapsA, gridAngle: (Math.PI / 2) * turnA, gridA: eastA, compass: 'east',
         compassA: eastA, label: cityA > 0 ? 'the same city' : null, labelA: cityA,
+      });
+    }
+
+    if (turnA > 0.02 && turnA < 0.995) {
+      rotationGlyph(ctx, rx + mw / 2, my + mh / 2, 262, {
+        color: C.rotate, alpha: 0.70 * turnA, progress: turnA,
+        start: -1.35, end: 1.55, width: 3.2,
+      });
+    }
+    if (eastA > 0) {
+      text(ctx, 'grid turned 90°', rx + mw / 2, my - 22, {
+        size: 36, weight: 500, color: C.rotate, align: 'center', alpha: eastA,
       });
     }
 
@@ -1224,6 +1237,9 @@ export const wrongAddress = {
       alpha: mapsA, gridAngle: Math.PI / 2, gridA: eastA, compass: 'east',
       compassA: eastA, bakeryA: addressA, wrongA, routeColor: C.wrong,
       wrongPoints: [[0.10, 0.18], [0.58, 0.18], [0.58, 0.82]],
+    });
+    text(ctx, 'grid turned 90°', rx + mw / 2, my - 22, {
+      size: 36, weight: 500, color: C.rotate, align: 'center', alpha: base,
     });
 
     // The address itself, between the two maps.

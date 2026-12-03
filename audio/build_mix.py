@@ -20,8 +20,7 @@ RAW = ROOT / "audio/_mix_raw.wav"
 # (track, start, end, section gain dB)
 BGM_SECTIONS = [
     ("warm",     0.00, 200.34,  0.0),
-    ("pulse",  200.34, 250.22, -0.3),
-    ("dark",   250.22, 264.60, -1.2),
+    ("dark",   200.34, 264.60, -0.2),
     ("reveal", 264.60, 330.28, -0.2),
     ("warm",   330.28, 368.68, -0.4),
     ("dark",   368.68, 394.88, -1.2),

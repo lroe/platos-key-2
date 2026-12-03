@@ -958,7 +958,8 @@ const gd = {
 function cityPanel(ctx, x, y, w, h, o = {}) {
   const {
     alpha = 1, gridAngle = 0, gridA = 0, compass = 'north', compassA = 0,
-    bakeryA = 0, routeA = 0, routeColor = C.rotate, routeTarget = [0.72, 0.26],
+    bakeryA = 0, routeA = 0, routeColor = C.rotate, routeTarget = [0.72, 0.30],
+    routePoints = null, wrongPoints = null,
     wrongA = 0, label = null, labelA = 0,
   } = o;
   if (alpha <= 0.001) return;
@@ -1026,7 +1027,7 @@ function cityPanel(ctx, x, y, w, h, o = {}) {
 
   // The bakery block: the same physical place in both maps.
   const bx = x + 0.72 * w;
-  const by = y + 0.26 * h;
+  const by = y + 0.30 * h;
   if (bakeryA > 0) {
     ctx.save();
     ctx.globalAlpha = alpha * bakeryA;
@@ -1050,58 +1051,59 @@ function cityPanel(ctx, x, y, w, h, o = {}) {
 
   // A route from the lower-left to a grid address.
   if (routeA > 0) {
-    const p0 = [x + 0.18 * w, y + 0.82 * h];
-    const p1 = [x + routeTarget[0] * w, y + 0.82 * h];
-    const p2 = [x + routeTarget[0] * w, y + routeTarget[1] * h + 34];
-    strokePath(ctx, [p0, p1, p2], {
+    const raw = routePoints || [[0.18, 0.82], [routeTarget[0], 0.82], [routeTarget[0], routeTarget[1]]];
+    const pts = raw.map(([u, v]) => [x + u * w, y + v * h]);
+    strokePath(ctx, pts, {
       color: routeColor, width: 4.5, alpha: alpha * 0.95,
       progress: routeA, rough: 0.3, dash: [12, 9],
     });
     ctx.save();
     ctx.globalAlpha = alpha * routeA;
     ctx.fillStyle = routeColor;
-    ctx.beginPath(); ctx.arc(p0[0], p0[1], 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], 7, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
   // The same address, plotted on a turned grid: it lands in the wrong block.
   if (wrongA > 0) {
-    const p0 = [x + 0.18 * w, y + 0.82 * h];
-    const p1 = [x + 0.38 * w, y + 0.82 * h];
-    const p2 = [x + 0.38 * w, y + 0.58 * h];
-    strokePath(ctx, [p0, p1, p2], {
+    const raw = wrongPoints || [[0.10, 0.18], [0.58, 0.18], [0.58, 0.82]];
+    const pts = raw.map(([u, v]) => [x + u * w, y + v * h]);
+    strokePath(ctx, pts, {
       color: C.wrong, width: 4.5, alpha: alpha * 0.95,
       progress: wrongA, rough: 0.3, dash: [12, 9],
     });
-    const ex = p2[0];
-    const ey = p2[1];
+    const ex = pts[pts.length - 1][0];
+    const ey = pts[pts.length - 1][1];
     ctx.save();
     ctx.globalAlpha = alpha * wrongA;
     ctx.strokeStyle = C.wrong;
     ctx.lineWidth = 4;
+    ctx.fillStyle = C.wrong;
+    ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], 7, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(ex, ey, 20, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ex - 10, ey - 10); ctx.lineTo(ex + 10, ey + 10); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ex + 10, ey - 10); ctx.lineTo(ex - 10, ey + 10); ctx.stroke();
     ctx.restore();
   }
 
-  // Compass, attached to the map, not to a screen corner.
+  // Grid directions, attached to the map as a small legend.
+  // The word "up" is the point: one grid puts north up, the other east up.
   if (compassA > 0) {
-    const cx = x + w - 92;
-    const cy = y + h - 92;
-    ctx.save();
-    ctx.globalAlpha = alpha * compassA;
-    const up = compass === 'north';
-    const ex = up ? cx : cx + 54;
-    const ey = up ? cy - 54 : cy;
-    arrow(ctx, cx, cy, ex, ey, {
-      color: C.modelA, width: 3.2, alpha: 1, progress: 1, head: 13,
+    const iw = 252;
+    const ih = 142;
+    const north = compass === 'north';
+    const ix = north ? x + w - iw - 24 : x + 24;
+    const iy = y + h - ih - 24;
+    card(ctx, ix, iy, iw, ih, {
+      fill: C.mantle, stroke: C.border, lw: 1.3, r: 12,
+      alpha: alpha * compassA * 0.94,
     });
-    text(ctx, compass, up ? cx : cx - 8, up ? cy - 78 : cy + 50, {
-      size: 38, weight: 500, color: C.modelA,
-      align: up ? 'center' : 'right',
+    text(ctx, north ? '↑  north' : '→  east', ix + 22, iy + 56, {
+      size: 38, weight: 500, color: C.modelA, alpha: alpha * compassA,
     });
-    ctx.restore();
+    text(ctx, north ? '→  across' : '↓  across', ix + 22, iy + 112, {
+      size: 38, weight: 400, color: C.muted, alpha: alpha * compassA * 0.9,
+    });
   }
 
   ctx.restore();
@@ -1216,11 +1218,12 @@ export const wrongAddress = {
     cityPanel(ctx, lx, my, mw, mh, {
       alpha: mapsA, gridAngle: 0, gridA: northA, compass: 'north',
       compassA: northA, bakeryA: addressA, routeA, routeColor: C.rotate,
-      routeTarget: [0.72, 0.26],
+      routePoints: [[0.18, 0.82], [0.18, 0.361], [0.72, 0.361]],
     });
     cityPanel(ctx, rx, my, mw, mh, {
       alpha: mapsA, gridAngle: Math.PI / 2, gridA: eastA, compass: 'east',
       compassA: eastA, bakeryA: addressA, wrongA, routeColor: C.wrong,
+      wrongPoints: [[0.10, 0.18], [0.58, 0.18], [0.58, 0.82]],
     });
 
     // The address itself, between the two maps.

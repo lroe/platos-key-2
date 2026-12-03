@@ -35,7 +35,7 @@ BGM_SECTIONS = [
     ("reveal", 774.32, 826.31, -0.2),
 ]
 TRACK_GAIN = {"warm": -2.6, "dark": -2.2, "pulse": -2.2, "reveal": -2.0}
-BGM_BUS_GAIN_DB = -11.0
+BGM_BUS_GAIN_DB = -4.0
 BGM_DIPS = [
     (17.8, 20.2, -2.2),     # Berlin becomes Paris
     (40.8, 42.4, -2.2),     # CRISPR comparison
@@ -286,7 +286,15 @@ def main():
     sfx = signal.sosfilt(signal.tf2sos(b, aa), sfx).astype(np.float32) * 10 ** (1.5 / 20.0)
 
     bgm = limit_array(bgm_bed(n), 0.35)
-    duck = duck_curve(voice, -6.0, 150, 600)
+    # The pads are low-mid heavy; lift presence so laptop speakers can hear
+    # them under the voice without raising the sub band.
+    bgm = signal.sosfilt(signal.butter(2, 95, btype="highpass", fs=SR, output="sos"), bgm).astype(np.float32)
+    f0, gdb, q = 2400.0, 3.0, 0.8
+    a = 10 ** (gdb / 40.0); w0 = 2 * np.pi * f0 / SR; alpha = np.sin(w0) / (2 * q)
+    b = [1 + alpha * a, -2 * np.cos(w0), 1 - alpha * a]
+    aa = [1 + alpha / a, -2 * np.cos(w0), 1 - alpha / a]
+    bgm = signal.sosfilt(signal.tf2sos(b, aa), bgm).astype(np.float32)
+    duck = duck_curve(voice, -5.0, 150, 600)
     bgm *= 10 ** ((duck + BGM_BUS_GAIN_DB) / 20.0)
 
     sf.write(ROOT / "audio/_sfx_stem.wav", np.clip(sfx, -1, 1), SR, subtype="PCM_16")

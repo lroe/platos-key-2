@@ -26,11 +26,12 @@ const hoverTime = document.getElementById('hoverTime');
 const errorEl = document.getElementById('error');
 
 const mixParam = params.get('mix');
+const AUDIO_VERSION = '20261203a';
 const audio = new Audio();
-audio.src = mixParam === 'welch' ? '../audio_mix_welch.wav' : '../audio_mix.wav';
+const mixSrc = mixParam === 'welch' ? '../audio_mix_welch.wav' : '../audio_mix.wav';
+audio.src = `${mixSrc}?v=${AUDIO_VERSION}`;
 audio.addEventListener('error', () => {
-  if (audio.src.endsWith('/audio_mix_welch.wav')) audio.src = '../audio_mix.wav';
-  else if (!audio.src.endsWith('/audio.wav')) audio.src = '../audio.wav';
+  if (audio.src.includes('audio_mix')) audio.src = `../audio.wav?v=${AUDIO_VERSION}`;
 }, { once: true });
 audio.preload = 'auto';
 

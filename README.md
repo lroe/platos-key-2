@@ -92,11 +92,11 @@ The preview loads `audio_mix.wav`.
 
 - **Music:** the skill's CC0 ambient pads — `warm`, `dark`, `pulse`, and `reveal`
   (`tyballer92`, `JoaoSousa1988`, `gaby mmp`, `Drakensson`). No drums, no vocals.
-  Arranged in 14 sections; the bed sits at **−35.6 LUFS RMS**, about 20 dB
+  Arranged in 14 sections; the bed sits at **−29.4 LUFS RMS**, about 13.7 dB
   under the voice, and ducks a further 6 dB under speech.
 - **SFX:** 175 sparse cues from the earshot palette and CC0 whoosh layers.
-- Voice: loudness-normalised; BGM ducks 6 dB under speech; SFX peaks mostly −22 to −25 dBFS (bus peak −18 dBFS).
-- Final mix: **−14.7 LUFS**, true peak **−0.9 dBTP**, 24 kHz mono, 826.310 s.
+- Voice: loudness-normalised; BGM ducks 5 dB under speech; SFX peaks mostly −22 to −25 dBFS (bus peak −18 dBFS).
+- Final mix: **−14.8 LUFS**, true peak **−0.9 dBTP**, 24 kHz mono, 826.310 s.
 - `audio.wav` remains untouched.
 - Spotting sheet: `audio/sfx_cues.json`; mix script: `audio/build_mix.py`.
 - Pad credits: `assets/audio/CREDITS.md`.

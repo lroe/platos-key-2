@@ -2,14 +2,14 @@
   "output": "/home/jeevankumar/Videos/platos -key-2/audio_mix.wav",
   "duration": 826.31,
   "voice_lufs": -15.7,
-  "raw_lufs": -15.7,
+  "raw_lufs": -16.1,
   "raw_true_peak": -0.2,
   "master_chain": "loudnorm I=-14.0 TP=-1 LRA=7 + alimiter 0.84",
   "final_lufs": -14.8,
   "final_true_peak": -0.9,
   "sfx_peak_dbfs": -18.03,
   "sfx_rms_dbfs": -46.18,
-  "bgm_peak_dbfs": -21.22,
-  "bgm_rms_dbfs": -35.62,
+  "bgm_peak_dbfs": -12.96,
+  "bgm_rms_dbfs": -29.44,
   "cues": 175
 }

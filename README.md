@@ -92,7 +92,7 @@ The preview loads `audio_mix.wav`.
 
 - **Music:** the skill's CC0 ambient pads — `warm`, `dark`, `pulse`, and `reveal`
   (`tyballer92`, `JoaoSousa1988`, `gaby mmp`, `Drakensson`). No drums, no vocals.
-  Arranged in 14 sections; the bed sits at **−38.1 LUFS RMS**, about 22.5 dB
+  Arranged in 14 sections; the bed sits at **−35.6 LUFS RMS**, about 20 dB
   under the voice, and ducks a further 6 dB under speech.
 - **SFX:** 175 sparse cues from the earshot palette and CC0 whoosh layers.
 - Voice: loudness-normalised; BGM ducks 6 dB under speech; SFX peaks mostly −22 to −25 dBFS (bus peak −18 dBFS).

@@ -35,7 +35,7 @@ BGM_SECTIONS = [
     ("reveal", 774.32, 826.31, -0.2),
 ]
 TRACK_GAIN = {"warm": -2.6, "dark": -2.2, "pulse": -2.2, "reveal": -2.0}
-BGM_BUS_GAIN_DB = -13.5
+BGM_BUS_GAIN_DB = -11.0
 BGM_DIPS = [
     (17.8, 20.2, -2.2),     # Berlin becomes Paris
     (40.8, 42.4, -2.2),     # CRISPR comparison

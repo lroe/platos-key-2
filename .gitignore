@@ -1,0 +1,7 @@
+node_modules/
+skill.md
+review/
+audio/_*.wav
+audio/voice_norm.wav
+*.log
+.DS_Store

@@ -1,0 +1,111 @@
+Ask an AI model, "The capital of Germany is," and it answers "Berlin."
+
+Now take a completely different AI, built by a different team, and grab the list of numbers it uses internally for France. Turn those numbers a little, then drop them into the first model right where Germany was.
+
+The first model now says "Paris."
+
+There was no retraining and no fine-tuning. Just a rotation and one number to resize things.
+
+Stanford researchers tested this on twelve models from eight different families, and it worked about four times out of ten.
+
+They call it Plato's Key. One AI researcher says it could do for beginners what word2vec did a decade ago, and compares it to CRISPR for AI models.
+
+In this video you'll see how it works, why four out of ten is better than it sounds, what it says about the things an AI knows but can't say, and which of the big claims hold up.
+
+To see why it works at all, we need to go back to a trick from 2013 that most people have forgotten.
+
+In 2013, Tomas Mikolov and his team at Google released word2vec. It turns every word into a list of numbers, which you can think of as a point on a map. Words with similar meanings land near each other, so "dog" sits close to "cat."
+
+Then Mikolov and two colleagues, Quoc Le and Ilya Sutskever, asked what would happen if you built one map from English text and another from Spanish. The numbers would be completely different, but the shape might be the same.
+
+They used a small dictionary to learn one simple transformation from the English map to the Spanish map. Then they tested it, and the right Spanish word showed up in the top five guesses almost ninety percent of the time. Later work found that a pure rotation, with no stretching at all, often did even better.
+
+Fast-forward to today. Language models are far bigger, they come from different companies, and they're trained on different data with different designs. Nobody knew whether that old trick would still work.
+
+Then in 2024, MIT researchers made a bold argument. As AI models get bigger, they all drift toward the same picture of the world. They named it the Platonic Representation Hypothesis, after Plato's cave, where people only see shadows on a wall, but the shadows all come from one real world. Text is one kind of shadow and images are another, and the idea is that models trained on either are converging on whatever casts them.
+
+There was some evidence for it. As vision models and language models grew, they measured the distance between things in more and more similar ways.
+
+But looking alike is not the same as being usable. Imagine two people who each lay a grid over the same city. One puts north at the top of the grid and the other puts east at the top. The streets and distances are identical, so the maps match in shape. But if one person says the bakery is three up and four across, the other will plot it in the wrong place, because their grids point different ways. The shapes match, but the addresses don't.
+
+So the real question is whether one AI can actually use another AI's thought.
+
+The team behind Plato's Key, Stanford's Hazy Research lab, chose facts as the test, because facts are easy to check.
+
+When a model reads "The capital of France is," something like a lookup happens inside it. In the early and middle layers, the model builds a key at the word "France," a bundle of numbers that means "this is France." Later layers use that key to pull the answer, "Paris," out of everything the model has stored.
+
+A key is just a list of numbers, somewhere between fifteen hundred and five thousand of them depending on the model. You can think of it as an address: one point in a huge space, with one number for each direction.
+
+The researchers left the answer alone and swapped only the key.
+
+There are three steps. First, take the key from the donor model at "France." Second, convert it into the coordinates of the other model, the recipient. Third, drop it in at "Germany." If the recipient now says "Paris," the key worked.
+
+The conversion is the clever part, and it's the grid problem from earlier. Every model lays out its space with its own arbitrary axes, so the donor's address for France means nothing to the recipient until it's turned to match. To find the right turn, the researchers took a few thousand facts that both models already knew. For each one, say Japan, they recorded the donor's key and the recipient's key for the same word. That gives two clouds of points, one per model. A single formula then finds the one rotation that lines the donor's cloud up with the recipient's, plus one number to resize it. In math that's called a Procrustes rotation, though you don't need to remember the name. There's no training involved, because the formula gives the answer in one step.
+
+From then on, any new key from the donor can be passed through that rotation and handed to the recipient.
+
+They ran twenty pairs of models on a set of 8,800 facts, using only the facts both models in a pair already knew, things like capitals and authors. The rotated key made the second model give the donor's answer 41 percent of the time. Random rotations and shuffled keys managed about two percent at best.
+
+Forty-one percent sounds low, but the fair comparison is a different number. If you take a model's own key for "France" and swap it into its own "Germany" spot, with no translation at all, the answer flips only 55 percent of the time. The word "Germany" is still sitting elsewhere in the prompt, and the model still hears it. So 55 is the ceiling, and Plato's Key reached about three quarters of it.
+
+Fancier maps mostly didn't help. Trained neural networks and ridge regression were no better in most comparisons, and often worse. The simple rotation was close to the best option.
+
+Then there's a twist. The standard way of measuring whether two models share a worldview points at the wrong place. That similarity score says the models line up best in the first few percent of the network, but swapping works best about a quarter to a third of the way in. If you choose the layer using the similarity score, success drops to 4.5 percent, about a tenth of the best result. So looking similar and being interchangeable turn out to be different things.
+
+Two more results hint at real structure. If you chain a map from model A to B to C, without ever fitting A to C directly, you keep 99 percent of the accuracy. And you can shrink each model to 256 directions and still keep about three quarters. That suggests each model might need only one rotation into a shared space, instead of a separate map for every pair. The authors haven't shown that yet, so for now it's a hypothesis.
+
+The third result is the strangest, and it's about what an AI knows but can't say.
+
+You know the feeling when a name is on the tip of your tongue? You know it, but you can't reach it.
+
+Models do this too. In 2025, a team from Google and the Technion measured it. Across three open models, they found the models hold roughly forty percent more factual knowledge inside than they ever say out loud. In extreme cases, a model ranked the right answer first internally and still never produced it in a thousand tries.
+
+The Plato's Key authors call these dark memories, facts the model stores but fails to recall.
+
+To test it, they collected 2,600 facts that one model got wrong and the other got right. More than half of them, 56 percent, turned out to be really stored. The model could answer with a few examples, or when the question was reworded, or it ranked the right answer first among up to fifty options.
+
+Then they swapped in the rotated key from the other model, and it recovered 18 percent of those hidden facts without changing any weights. The best control recovered 1.1 percent.
+
+In one example, a model asked who directed Interstellar answered "Denis Villeneuve." With the other model's rotated key, it answered "Christopher Nolan."
+
+So the model did have the answer. It just built the wrong key for it, like owning the book and searching the wrong aisle.
+
+The authors call this a proof of concept, and that's fair, since it's 18 percent, on raw models, on facts. But it suggests that some AI mistakes aren't missing knowledge at all. They're failed lookups.
+
+That idea is also where the big claims begin.
+
+When the post went up, one AI researcher, who broke into the field during the word2vec years, made three of them. The first is that this is the same size of opportunity word2vec was, a door that opens for beginners once a decade. The second is that you don't need a pile of GPUs, because it's about running models, not training them. The third is that it's a foothold into the black box, something like CRISPR for language models.
+
+Let's take them one at a time.
+
+First, no training needed. That's true. The map is solved with a formula. But you do need open models, where you can read the numbers inside, so you can't do this through a chatbot's website or API. And you still have to run the models.
+
+Second, the open door. This is partly true, and it leaves something out. Other groups are already working on this. In August, researchers at Cambridge and EleutherAI showed that a rotation fitted once could flip a small model's country-to-capital answer across five languages, between models trained separately. Work in 2025 moved steering knobs between models. And the Stanford team has its own next steps planned. So the area is early, but it isn't empty.
+
+The scope is also narrow. It covers facts, raw models rather than chat models, and a single word swapped. The authors list multi-step reasoning, chat-tuned models, bigger models, and other kinds of data as untested. That's where a beginner could contribute, and it's also where we don't know yet whether it works.
+
+Third, CRISPR for AI. My read is that the comparison is half right. CRISPR edits the genome in place. Plato's Key edits nothing: it swaps one hidden state while the model is running, and it works less than half the time. It's closer to a travel adapter that lets one plug fit another socket, some of the time. The comparison does capture that it's cheap, small and reusable. But the claim that it sits at the center of AI control is a prediction, not a result.
+
+There's also pushback on the Plato story itself. Researchers at EPFL, at ICML this year, showed that popular similarity scores get inflated as models get wider and deeper. Once you correct for that, most of the big global convergence disappears, and what's left is local: which things sit near which. They call it the Aristotelian version. The Stanford team reads its own results as support for the Platonic idea. My read is that both can be partly right: a rotation can carry facts between models without the grand "one shared reality" story being fully true.
+
+The tweet leaned hard on safety. Another researcher replied with a line I think is right: both good and bad for safety.
+
+The good side first. If one model's insides can be translated into another's, then tools built for one might work on others, like a lie detector or a steering knob. The 2025 work I mentioned did this to remove hidden backdoors and to get models to refuse harmful requests. Dark memories matter too, for any plan to make a model forget something. Not saying a fact isn't the same as not knowing it, so if you hide a fact instead of erasing it, a different key might still open it. That last point is my own inference, not something the paper tests.
+
+The bad side is that a translator works in both directions. In that same 2025 work, the knob controls whether a model refuses harmful requests, and a tool that can port a safety fix can, in principle, port an attack. The Stanford post also names a direction it's excited about: models talking to each other directly through these internal numbers, which researchers call Neuralese.
+
+That worries people because one of our best safety tools right now is that AI models think out loud in plain text we can read. In 2025, researchers from Anthropic, OpenAI, Google DeepMind and others called that window a new and fragile opportunity. If models start passing notes in numbers that no human can read, we lose some of that.
+
+Plato's Key doesn't do this. It only shows that translating between models is easy, and nobody knows yet what gets built on top of it.
+
+So is Plato's Key the next word2vec?
+
+Not yet. The big claims, the foothold, the control and the once-in-a-decade door, are still predictions. What's proven is smaller but still impressive: for facts, two models built by different teams on different data can be translated into each other's terms with one rotation. If that holds for reasoning, for chat models and for bigger models, it changes how these systems get built and governed. If it doesn't, it's a clean result about how models look things up.
+
+You can find out for yourself. Take two small open models and a few thousand facts both of them know. Grab each model's hidden state at the last word of the subject, fit the rotation, and swap it in. Try different layers, because the best results in the paper came about a quarter to a third of the way through the network, not at the start.
+
+Before you do, there's one thing the paper doesn't show.
+
+Everything in it is a single word. France, Germany, one fact swapped at one spot. The authors haven't tested whether it holds when a model has to chain facts together, like "the capital of the country where Christopher Nolan was born." That's the test that shows whether this is a general tool or just a trick for simple lookups.
+
+The full post is free from Hazy Research, linked below. Read it, run the swap on two small models, and see if you can turn Germany's capital into Paris on your own machine.

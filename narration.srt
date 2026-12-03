@@ -1,0 +1,1309 @@
+1
+00:00:00,000 --> 00:00:04,700
+Ask an AI model, "The capital of
+Germany is," and it answers "Berlin."
+
+2
+00:00:05,820 --> 00:00:08,820
+Now take a completely different
+AI, built by a different team,
+
+3
+00:00:09,180 --> 00:00:12,140
+and grab the list of numbers
+it uses internally for France.
+
+4
+00:00:12,880 --> 00:00:13,860
+Turn those numbers a little,
+
+5
+00:00:14,260 --> 00:00:17,315
+then drop them into the first
+model right where Germany was.
+
+6
+00:00:18,020 --> 00:00:20,040
+The first model now says "Paris."
+
+7
+00:00:20,940 --> 00:00:23,020
+There was no retraining
+and no fine-tuning.
+
+8
+00:00:23,400 --> 00:00:25,900
+Just a rotation and one
+number to resize things.
+
+9
+00:00:26,880 --> 00:00:30,000
+Stanford researchers tested this on
+twelve models from eight different
+
+10
+00:00:30,040 --> 00:00:32,640
+families, and it worked
+about four times out of ten.
+
+11
+00:00:33,500 --> 00:00:35,060
+They call it Plato's Key.
+
+12
+00:00:35,820 --> 00:00:39,280
+One AI researcher says it could do
+for beginners what word2vec did a
+
+13
+00:00:39,320 --> 00:00:42,420
+decade ago, and compares
+it to CRISPR for AI models.
+
+14
+00:00:43,380 --> 00:00:44,960
+In this video you'll see how it works,
+
+15
+00:00:45,160 --> 00:00:47,480
+why four out of ten is
+better than it sounds,
+
+16
+00:00:47,660 --> 00:00:50,760
+what it says about the things
+an AI knows but can't say,
+
+17
+00:00:51,120 --> 00:00:53,000
+and which of the big claims hold up.
+
+18
+00:00:53,720 --> 00:00:55,140
+To see why it works at all,
+
+19
+00:00:55,340 --> 00:00:58,540
+we need to go back to a trick from
+2013 that most people have forgotten.
+
+20
+00:00:59,560 --> 00:01:03,395
+In 2013, Tomas Mikolov and his
+team at Google released word2vec.
+
+21
+00:01:04,400 --> 00:01:06,620
+It turns every word
+into a list of numbers,
+
+22
+00:01:06,880 --> 00:01:08,760
+which you can think of
+as a point on a map.
+
+23
+00:01:09,720 --> 00:01:11,660
+Words with similar meanings
+land near each other,
+
+24
+00:01:11,920 --> 00:01:13,540
+so "dog" sits close to "cat."
+
+25
+00:01:14,440 --> 00:01:18,280
+Then Mikolov and two colleagues,
+Quoc Le and Ilya Sutskever,
+
+26
+00:01:18,320 --> 00:01:21,940
+asked what would happen if you built
+one map from English text and another
+
+27
+00:01:21,980 --> 00:01:22,880
+from Spanish.
+
+28
+00:01:23,240 --> 00:01:24,740
+The numbers would be completely different,
+
+29
+00:01:25,020 --> 00:01:26,560
+but the shape might be the same.
+
+30
+00:01:27,300 --> 00:01:30,700
+They used a small dictionary to learn
+one simple transformation from the
+
+31
+00:01:30,740 --> 00:01:32,420
+English map to the Spanish map.
+
+32
+00:01:33,080 --> 00:01:33,980
+Then they tested it,
+
+33
+00:01:34,260 --> 00:01:37,540
+and the right Spanish word showed up
+in the top five guesses almost ninety
+
+34
+00:01:37,580 --> 00:01:38,480
+percent of the time.
+
+35
+00:01:39,280 --> 00:01:42,140
+Later work found that a pure
+rotation, with no stretching at all,
+
+36
+00:01:42,500 --> 00:01:43,400
+often did even better.
+
+37
+00:01:44,220 --> 00:01:45,240
+Fast-forward to today.
+
+38
+00:01:46,020 --> 00:01:48,420
+Language models are far bigger,
+they come from different companies,
+
+39
+00:01:48,680 --> 00:01:51,020
+and they're trained on different
+data with different designs.
+
+40
+00:01:51,800 --> 00:01:54,020
+Nobody knew whether that
+old trick would still work.
+
+41
+00:01:54,740 --> 00:01:58,520
+Then in 2024, MIT researchers
+made a bold argument.
+
+42
+00:01:58,940 --> 00:02:00,300
+As AI models get bigger,
+
+43
+00:02:00,600 --> 00:02:02,800
+they all drift toward the
+same picture of the world.
+
+44
+00:02:03,520 --> 00:02:07,480
+They named it the Platonic Representation
+Hypothesis, after Plato's cave,
+
+45
+00:02:07,820 --> 00:02:09,900
+where people only see shadows on a wall,
+
+46
+00:02:10,220 --> 00:02:12,600
+but the shadows all come
+from one real world.
+
+47
+00:02:13,460 --> 00:02:15,840
+Text is one kind of shadow
+and images are another,
+
+48
+00:02:16,200 --> 00:02:19,840
+and the idea is that models trained
+on either are converging on whatever
+
+49
+00:02:19,880 --> 00:02:20,780
+casts them.
+
+50
+00:02:21,240 --> 00:02:22,540
+There was some evidence for it.
+
+51
+00:02:22,920 --> 00:02:24,780
+As vision models and language models grew,
+
+52
+00:02:25,160 --> 00:02:28,440
+they measured the distance between
+things in more and more similar ways.
+
+53
+00:02:29,400 --> 00:02:31,980
+But looking alike is not
+the same as being usable.
+
+54
+00:02:32,780 --> 00:02:35,300
+Imagine two people who each
+lay a grid over the same city.
+
+55
+00:02:35,840 --> 00:02:38,660
+One puts north at the top of the grid
+and the other puts east at the top.
+
+56
+00:02:39,320 --> 00:02:42,620
+The streets and distances are
+identical, so the maps match in shape.
+
+57
+00:02:43,280 --> 00:02:46,830
+But if one person says the bakery
+is three up and four across,
+
+58
+00:02:47,320 --> 00:02:48,920
+the other will plot it in the wrong place,
+
+59
+00:02:49,280 --> 00:02:51,020
+because their grids point different ways.
+
+60
+00:02:51,680 --> 00:02:53,860
+The shapes match, but the addresses don't.
+
+61
+00:02:54,540 --> 00:02:58,520
+So the real question is whether one
+AI can actually use another AI's
+
+62
+00:02:58,620 --> 00:02:59,520
+thought.
+
+63
+00:02:59,740 --> 00:03:03,080
+The team behind Plato's Key,
+Stanford's Hazy Research lab,
+
+64
+00:03:03,340 --> 00:03:06,380
+chose facts as the test,
+because facts are easy to check.
+
+65
+00:03:07,200 --> 00:03:09,555
+When a model reads "The
+capital of France is,"
+
+66
+00:03:10,320 --> 00:03:12,140
+something like a lookup happens inside it.
+
+67
+00:03:12,740 --> 00:03:14,040
+In the early and middle layers,
+
+68
+00:03:14,300 --> 00:03:16,420
+the model builds a key
+at the word "France,"
+
+69
+00:03:16,460 --> 00:03:18,900
+a bundle of numbers that
+means "this is France."
+
+70
+00:03:19,700 --> 00:03:22,340
+Later layers use that key
+to pull the answer, "Paris,"
+
+71
+00:03:22,540 --> 00:03:24,140
+out of everything the model has stored.
+
+72
+00:03:25,080 --> 00:03:26,560
+A key is just a list of numbers,
+
+73
+00:03:26,940 --> 00:03:29,840
+somewhere between fifteen hundred and
+five thousand of them depending on
+
+74
+00:03:29,880 --> 00:03:30,780
+the model.
+
+75
+00:03:31,060 --> 00:03:34,280
+You can think of it as an address:
+one point in a huge space,
+
+76
+00:03:34,500 --> 00:03:36,000
+with one number for each direction.
+
+77
+00:03:36,920 --> 00:03:40,080
+The researchers left the answer
+alone and swapped only the key.
+
+78
+00:03:40,920 --> 00:03:41,820
+There are three steps.
+
+79
+00:03:42,300 --> 00:03:45,000
+First, take the key from
+the donor model at "France."
+
+80
+00:03:45,640 --> 00:03:48,900
+Second, convert it into the coordinates
+of the other model, the recipient.
+
+81
+00:03:49,840 --> 00:03:51,500
+Third, drop it in at "Germany."
+
+82
+00:03:52,060 --> 00:03:55,060
+If the recipient now says
+"Paris," the key worked.
+
+83
+00:03:55,780 --> 00:03:59,540
+The conversion is the clever part, and
+it's the grid problem from earlier.
+
+84
+00:04:00,220 --> 00:04:03,520
+Every model lays out its space
+with its own arbitrary axes,
+
+85
+00:04:04,160 --> 00:04:07,965
+so the donor's address for France
+means nothing to the recipient until
+
+86
+00:04:08,260 --> 00:04:09,420
+it's turned to match.
+
+87
+00:04:10,220 --> 00:04:11,240
+To find the right turn,
+
+88
+00:04:11,620 --> 00:04:15,100
+the researchers took a few thousand
+facts that both models already knew.
+
+89
+00:04:15,700 --> 00:04:17,285
+For each one, say Japan,
+
+90
+00:04:18,020 --> 00:04:21,280
+they recorded the donor's key and the
+recipient's key for the same word.
+
+91
+00:04:21,840 --> 00:04:24,560
+That gives two clouds of
+points, one per model.
+
+92
+00:04:24,600 --> 00:04:28,920
+A single formula then finds the one
+rotation that lines the donor's cloud
+
+93
+00:04:28,960 --> 00:04:32,020
+up with the recipient's,
+plus one number to resize it.
+
+94
+00:04:32,060 --> 00:04:34,880
+In math that's called
+a Procrustes rotation,
+
+95
+00:04:35,160 --> 00:04:36,360
+though you don't need
+to remember the name.
+
+96
+00:04:37,000 --> 00:04:38,120
+There's no training involved,
+
+97
+00:04:38,460 --> 00:04:40,720
+because the formula gives
+the answer in one step.
+
+98
+00:04:41,480 --> 00:04:42,180
+From then on,
+
+99
+00:04:42,220 --> 00:04:46,100
+any new key from the donor can be
+passed through that rotation and handed
+
+100
+00:04:46,140 --> 00:04:47,040
+to the recipient.
+
+101
+00:04:47,500 --> 00:04:50,945
+They ran twenty pairs of
+models on a set of 8,800 facts,
+
+102
+00:04:51,580 --> 00:04:54,300
+using only the facts both
+models in a pair already knew,
+
+103
+00:04:54,880 --> 00:04:56,500
+things like capitals and authors.
+
+104
+00:04:56,540 --> 00:05:01,120
+The rotated key made the second model
+give the donor's answer 41 percent
+
+105
+00:05:01,160 --> 00:05:02,060
+of the time.
+
+106
+00:05:02,480 --> 00:05:05,860
+Random rotations and shuffled keys
+managed about two percent at best.
+
+107
+00:05:06,840 --> 00:05:08,115
+Forty-one percent sounds low,
+
+108
+00:05:08,520 --> 00:05:10,600
+but the fair comparison
+is a different number.
+
+109
+00:05:11,220 --> 00:05:14,800
+If you take a model's own key for
+"France" and swap it into its own
+
+110
+00:05:14,840 --> 00:05:17,400
+"Germany" spot, with
+no translation at all,
+
+111
+00:05:17,920 --> 00:05:20,180
+the answer flips only
+55 percent of the time.
+
+112
+00:05:20,820 --> 00:05:23,260
+The word "Germany" is still
+sitting elsewhere in the prompt,
+
+113
+00:05:23,560 --> 00:05:24,740
+and the model still hears it.
+
+114
+00:05:24,780 --> 00:05:29,620
+So 55 is the ceiling, and Plato's Key
+reached about three quarters of it.
+
+115
+00:05:30,280 --> 00:05:31,920
+Fancier maps mostly didn't help.
+
+116
+00:05:32,740 --> 00:05:35,740
+Trained neural networks and ridge
+regression were no better in most
+
+117
+00:05:35,780 --> 00:05:37,200
+comparisons, and often worse.
+
+118
+00:05:37,900 --> 00:05:40,080
+The simple rotation was
+close to the best option.
+
+119
+00:05:40,780 --> 00:05:41,680
+Then there's a twist.
+
+120
+00:05:42,120 --> 00:05:45,770
+The standard way of measuring whether
+two models share a worldview points
+
+121
+00:05:45,940 --> 00:05:46,840
+at the wrong place.
+
+122
+00:05:47,360 --> 00:05:50,900
+That similarity score says the
+models line up best in the first few
+
+123
+00:05:50,940 --> 00:05:52,320
+percent of the network,
+
+124
+00:05:52,360 --> 00:05:55,540
+but swapping works best about a
+quarter to a third of the way in.
+
+125
+00:05:56,160 --> 00:05:58,400
+If you choose the layer
+using the similarity score,
+
+126
+00:05:58,900 --> 00:06:02,880
+success drops to 4.5 percent,
+about a tenth of the best result.
+
+127
+00:06:03,600 --> 00:06:07,400
+So looking similar and being
+interchangeable turn out to be different
+
+128
+00:06:07,440 --> 00:06:08,340
+things.
+
+129
+00:06:08,680 --> 00:06:10,520
+Two more results hint at real structure.
+
+130
+00:06:11,060 --> 00:06:14,055
+If you chain a map from model A to B to C,
+
+131
+00:06:14,580 --> 00:06:18,660
+without ever fitting A to C directly,
+you keep 99 percent of the accuracy.
+
+132
+00:06:19,360 --> 00:06:23,440
+And you can shrink each model to 256
+directions and still keep about three
+
+133
+00:06:23,480 --> 00:06:24,380
+quarters.
+
+134
+00:06:24,540 --> 00:06:28,560
+That suggests each model might need
+only one rotation into a shared space,
+
+135
+00:06:28,940 --> 00:06:30,620
+instead of a separate map for every pair.
+
+136
+00:06:31,420 --> 00:06:33,820
+The authors haven't shown that
+yet, so for now it's a hypothesis.
+
+137
+00:06:34,880 --> 00:06:36,580
+The third result is the strangest,
+
+138
+00:06:36,880 --> 00:06:39,520
+and it's about what an
+AI knows but can't say.
+
+139
+00:06:40,540 --> 00:06:42,860
+You know the feeling when a name
+is on the tip of your tongue?
+
+140
+00:06:43,380 --> 00:06:44,980
+You know it, but you can't reach it.
+
+141
+00:06:45,700 --> 00:06:46,600
+Models do this too.
+
+142
+00:06:47,180 --> 00:06:50,680
+In 2025, a team from Google
+and the Technion measured it.
+
+143
+00:06:51,360 --> 00:06:52,560
+Across three open models,
+
+144
+00:06:52,900 --> 00:06:56,220
+they found the models hold roughly
+forty percent more factual knowledge
+
+145
+00:06:56,260 --> 00:06:58,340
+inside than they ever say out loud.
+
+146
+00:06:59,080 --> 00:06:59,980
+In extreme cases,
+
+147
+00:07:00,340 --> 00:07:04,040
+a model ranked the right answer first
+internally and still never produced
+
+148
+00:07:04,080 --> 00:07:05,120
+it in a thousand tries.
+
+149
+00:07:06,060 --> 00:07:08,520
+The Plato's Key authors
+call these dark memories,
+
+150
+00:07:09,280 --> 00:07:11,220
+facts the model stores
+but fails to recall.
+
+151
+00:07:12,020 --> 00:07:12,920
+To test it,
+
+152
+00:07:12,960 --> 00:07:17,220
+they collected 2,600 facts that one
+model got wrong and the other got
+
+153
+00:07:17,260 --> 00:07:18,000
+right.
+
+154
+00:07:18,040 --> 00:07:21,880
+More than half of them, 56 percent,
+turned out to be really stored.
+
+155
+00:07:22,440 --> 00:07:24,120
+The model could answer
+with a few examples,
+
+156
+00:07:24,480 --> 00:07:26,020
+or when the question was reworded,
+
+157
+00:07:26,300 --> 00:07:29,220
+or it ranked the right answer
+first among up to fifty options.
+
+158
+00:07:29,980 --> 00:07:32,660
+Then they swapped in the rotated
+key from the other model,
+
+159
+00:07:33,060 --> 00:07:36,480
+and it recovered 18 percent of those
+hidden facts without changing any
+
+160
+00:07:36,520 --> 00:07:37,420
+weights.
+
+161
+00:07:37,640 --> 00:07:39,735
+The best control recovered 1.1 percent.
+
+162
+00:07:40,320 --> 00:07:41,640
+In one example,
+
+163
+00:07:41,980 --> 00:07:45,360
+a model asked who directed Interstellar
+answered "Denis Villeneuve."
+
+164
+00:07:46,080 --> 00:07:49,800
+With the other model's rotated key,
+it answered "Christopher Nolan."
+
+165
+00:07:50,620 --> 00:07:52,540
+So the model did have the answer.
+
+166
+00:07:52,980 --> 00:07:54,660
+It just built the wrong key for it,
+
+167
+00:07:55,040 --> 00:07:57,200
+like owning the book and
+searching the wrong aisle.
+
+168
+00:07:58,160 --> 00:08:01,100
+The authors call this a proof
+of concept, and that's fair,
+
+169
+00:08:01,140 --> 00:08:04,580
+since it's 18 percent,
+on raw models, on facts.
+
+170
+00:08:05,120 --> 00:08:09,420
+But it suggests that some AI mistakes
+aren't missing knowledge at all.
+
+171
+00:08:09,980 --> 00:08:10,980
+They're failed lookups.
+
+172
+00:08:11,740 --> 00:08:14,020
+That idea is also where
+the big claims begin.
+
+173
+00:08:14,760 --> 00:08:16,840
+When the post went up, one AI researcher,
+
+174
+00:08:16,880 --> 00:08:20,480
+who broke into the field during the
+word2vec years, made three of them.
+
+175
+00:08:21,020 --> 00:08:24,540
+The first is that this is the same
+size of opportunity word2vec was,
+
+176
+00:08:24,960 --> 00:08:27,080
+a door that opens for
+beginners once a decade.
+
+177
+00:08:27,820 --> 00:08:30,260
+The second is that you
+don't need a pile of GPUs,
+
+178
+00:08:30,680 --> 00:08:33,300
+because it's about running
+models, not training them.
+
+179
+00:08:33,960 --> 00:08:36,875
+The third is that it's a
+foothold into the black box,
+
+180
+00:08:37,520 --> 00:08:39,600
+something like CRISPR for language models.
+
+181
+00:08:42,080 --> 00:08:44,028
+Let's take them one at a time.
+
+182
+00:08:44,068 --> 00:08:44,440
+First, no training needed.
+
+183
+00:08:44,480 --> 00:08:45,300
+That's true.
+
+184
+00:08:45,340 --> 00:08:46,660
+The map is solved with a formula.
+
+185
+00:08:47,360 --> 00:08:50,380
+But you do need open models, where
+you can read the numbers inside,
+
+186
+00:08:50,940 --> 00:08:53,655
+so you can't do this through
+a chatbot's website or API.
+
+187
+00:08:54,500 --> 00:08:56,020
+And you still have to run the models.
+
+188
+00:08:56,980 --> 00:08:58,280
+Second, the open door.
+
+189
+00:08:59,000 --> 00:09:01,360
+This is partly true, and
+it leaves something out.
+
+190
+00:09:02,100 --> 00:09:03,820
+Other groups are already working on this.
+
+191
+00:09:04,460 --> 00:09:05,220
+In August,
+
+192
+00:09:05,260 --> 00:09:09,040
+researchers at Cambridge and EleutherAI
+showed that a rotation fitted once
+
+193
+00:09:09,080 --> 00:09:12,640
+could flip a small model's
+country-to-capital answer across five
+
+194
+00:09:12,680 --> 00:09:14,880
+languages, between models
+trained separately.
+
+195
+00:09:15,740 --> 00:09:18,700
+Work in 2025 moved steering
+knobs between models.
+
+196
+00:09:19,020 --> 00:09:21,500
+And the Stanford team has
+its own next steps planned.
+
+197
+00:09:22,080 --> 00:09:24,840
+So the area is early, but it isn't empty.
+
+198
+00:09:25,620 --> 00:09:26,800
+The scope is also narrow.
+
+199
+00:09:27,420 --> 00:09:30,260
+It covers facts, raw models
+rather than chat models,
+
+200
+00:09:30,660 --> 00:09:31,900
+and a single word swapped.
+
+201
+00:09:32,640 --> 00:09:36,500
+The authors list multi-step reasoning,
+chat-tuned models, bigger models,
+
+202
+00:09:36,780 --> 00:09:38,500
+and other kinds of data as untested.
+
+203
+00:09:39,160 --> 00:09:40,660
+That's where a beginner could contribute,
+
+204
+00:09:41,140 --> 00:09:43,520
+and it's also where we don't
+know yet whether it works.
+
+205
+00:09:44,540 --> 00:09:46,140
+Third, CRISPR for AI.
+
+206
+00:09:46,980 --> 00:09:49,080
+My read is that the
+comparison is half right.
+
+207
+00:09:49,700 --> 00:09:51,520
+CRISPR edits the genome in place.
+
+208
+00:09:52,180 --> 00:09:53,620
+Plato's Key edits nothing:
+
+209
+00:09:54,060 --> 00:09:56,440
+it swaps one hidden state
+while the model is running,
+
+210
+00:09:56,780 --> 00:09:58,220
+and it works less than half the time.
+
+211
+00:09:58,920 --> 00:10:03,080
+It's closer to a travel adapter that
+lets one plug fit another socket,
+
+212
+00:10:03,380 --> 00:10:04,280
+some of the time.
+
+213
+00:10:04,620 --> 00:10:08,160
+The comparison does capture that
+it's cheap, small and reusable.
+
+214
+00:10:08,800 --> 00:10:12,280
+But the claim that it sits at the
+center of AI control is a prediction,
+
+215
+00:10:12,680 --> 00:10:13,580
+not a result.
+
+216
+00:10:13,960 --> 00:10:16,220
+There's also pushback on
+the Plato story itself.
+
+217
+00:10:17,420 --> 00:10:19,620
+Researchers at EPFL, at ICML this year,
+
+218
+00:10:19,660 --> 00:10:24,300
+showed that popular similarity scores
+get inflated as models get wider and
+
+219
+00:10:24,340 --> 00:10:25,220
+deeper.
+
+220
+00:10:25,260 --> 00:10:28,700
+Once you correct for that, most of
+the big global convergence disappears,
+
+221
+00:10:29,360 --> 00:10:32,520
+and what's left is local:
+which things sit near which.
+
+222
+00:10:33,080 --> 00:10:34,840
+They call it the Aristotelian version.
+
+223
+00:10:35,620 --> 00:10:39,180
+The Stanford team reads its own results
+as support for the Platonic idea.
+
+224
+00:10:40,120 --> 00:10:41,980
+My read is that both can be partly right:
+
+225
+00:10:42,680 --> 00:10:46,640
+a rotation can carry facts between
+models without the grand "one shared
+
+226
+00:10:46,680 --> 00:10:48,440
+reality" story being fully true.
+
+227
+00:10:49,220 --> 00:10:50,940
+The tweet leaned hard on safety.
+
+228
+00:10:51,740 --> 00:10:53,820
+Another researcher replied
+with a line I think is right:
+
+229
+00:10:54,360 --> 00:10:55,960
+both good and bad for safety.
+
+230
+00:10:56,620 --> 00:10:57,520
+The good side first.
+
+231
+00:10:57,980 --> 00:11:01,065
+If one model's insides can
+be translated into another's,
+
+232
+00:11:01,160 --> 00:11:03,380
+then tools built for one
+might work on others,
+
+233
+00:11:03,820 --> 00:11:05,940
+like a lie detector or a steering knob.
+
+234
+00:11:06,460 --> 00:11:10,280
+The 2025 work I mentioned did this
+to remove hidden backdoors and to get
+
+235
+00:11:10,320 --> 00:11:12,060
+models to refuse harmful requests.
+
+236
+00:11:13,180 --> 00:11:16,360
+Dark memories matter too, for any
+plan to make a model forget something.
+
+237
+00:11:17,140 --> 00:11:19,755
+Not saying a fact isn't
+the same as not knowing it,
+
+238
+00:11:19,980 --> 00:11:22,640
+so if you hide a fact
+instead of erasing it,
+
+239
+00:11:22,680 --> 00:11:24,520
+a different key might still open it.
+
+240
+00:11:25,000 --> 00:11:27,900
+That last point is my own inference,
+not something the paper tests.
+
+241
+00:11:28,840 --> 00:11:31,420
+The bad side is that a translator
+works in both directions.
+
+242
+00:11:32,140 --> 00:11:33,520
+In that same 2025 work,
+
+243
+00:11:34,000 --> 00:11:36,820
+the knob controls whether a
+model refuses harmful requests,
+
+244
+00:11:37,200 --> 00:11:41,220
+and a tool that can port a safety fix
+can, in principle, port an attack.
+
+245
+00:11:41,860 --> 00:11:44,600
+The Stanford post also names a
+direction it's excited about:
+
+246
+00:11:45,660 --> 00:11:48,960
+models talking to each other directly
+through these internal numbers,
+
+247
+00:11:49,360 --> 00:11:51,025
+which researchers call Neuralese.
+
+248
+00:11:51,840 --> 00:11:55,440
+That worries people because one of our
+best safety tools right now is that
+
+249
+00:11:55,480 --> 00:11:58,740
+AI models think out loud
+in plain text we can read.
+
+250
+00:11:59,640 --> 00:12:02,820
+In 2025, researchers
+from Anthropic, OpenAI,
+
+251
+00:12:03,260 --> 00:12:06,820
+Google DeepMind and others called
+that window a new and fragile
+
+252
+00:12:06,860 --> 00:12:07,760
+opportunity.
+
+253
+00:12:08,160 --> 00:12:11,620
+If models start passing notes in
+numbers that no human can read,
+
+254
+00:12:11,960 --> 00:12:12,960
+we lose some of that.
+
+255
+00:12:14,060 --> 00:12:15,260
+Plato's Key doesn't do this.
+
+256
+00:12:15,580 --> 00:12:18,220
+It only shows that translating
+between models is easy,
+
+257
+00:12:18,260 --> 00:12:21,260
+and nobody knows yet what
+gets built on top of it.
+
+258
+00:12:21,880 --> 00:12:24,500
+So is Plato's Key the next word2vec?
+
+259
+00:12:25,120 --> 00:12:26,020
+Not yet.
+
+260
+00:12:26,380 --> 00:12:30,400
+The big claims, the foothold, the
+control and the once-in-a-decade door,
+
+261
+00:12:30,620 --> 00:12:31,520
+are still predictions.
+
+262
+00:12:32,360 --> 00:12:35,960
+What's proven is smaller but
+still impressive: for facts,
+
+263
+00:12:36,500 --> 00:12:39,920
+two models built by different teams
+on different data can be translated
+
+264
+00:12:39,960 --> 00:12:42,120
+into each other's terms with one rotation.
+
+265
+00:12:42,900 --> 00:12:46,920
+If that holds for reasoning, for
+chat models and for bigger models,
+
+266
+00:12:47,220 --> 00:12:49,520
+it changes how these systems
+get built and governed.
+
+267
+00:12:50,220 --> 00:12:53,480
+If it doesn't, it's a clean result
+about how models look things up.
+
+268
+00:12:54,320 --> 00:12:55,400
+You can find out for yourself.
+
+269
+00:12:56,200 --> 00:12:59,800
+Take two small open models and a few
+thousand facts both of them know.
+
+270
+00:13:00,560 --> 00:13:03,320
+Grab each model's hidden state
+at the last word of the subject,
+
+271
+00:13:03,780 --> 00:13:05,640
+fit the rotation, and swap it in.
+
+272
+00:13:06,300 --> 00:13:07,200
+Try different layers,
+
+273
+00:13:07,260 --> 00:13:10,360
+because the best results in the paper
+came about a quarter to a third of
+
+274
+00:13:10,400 --> 00:13:12,140
+the way through the
+network, not at the start.
+
+275
+00:13:12,980 --> 00:13:15,760
+Before you do, there's one
+thing the paper doesn't show.
+
+276
+00:13:16,380 --> 00:13:18,480
+Everything in it is a single word.
+
+277
+00:13:19,260 --> 00:13:22,640
+France, Germany, one
+fact swapped at one spot.
+
+278
+00:13:23,440 --> 00:13:26,220
+The authors haven't tested whether
+it holds when a model has to chain
+
+279
+00:13:26,260 --> 00:13:27,160
+facts together,
+
+280
+00:13:27,360 --> 00:13:30,240
+like "the capital of the country
+where Christopher Nolan was born."
+
+281
+00:13:30,920 --> 00:13:34,300
+That's the test that shows whether
+this is a general tool or just a trick
+
+282
+00:13:34,340 --> 00:13:35,240
+for simple lookups.
+
+283
+00:13:36,080 --> 00:13:38,640
+The full post is free from
+Hazy Research, linked below.
+
+284
+00:13:39,340 --> 00:13:41,860
+Read it, run the swap on two small models,
+
+285
+00:13:42,120 --> 00:13:45,900
+and see if you can turn Germany's
+capital into Paris on your own machine.
+

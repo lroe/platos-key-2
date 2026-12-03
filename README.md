@@ -108,8 +108,10 @@ The preview loads `audio_mix.wav`.
 
 ## 2K Colab render
 
-Notebook: `render_2k_colab.ipynb`
+Notebook: [`render_2k_colab.ipynb`](https://github.com/lroe/platos-key-2/blob/main/render_2k_colab.ipynb)
 Repo: `https://github.com/lroe/platos-key-2`
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/lroe/platos-key-2/blob/main/render_2k_colab.ipynb)
 
 1. Open the notebook in Colab.
 2. Run the **Google Drive access** cell first and approve the OAuth prompt.
